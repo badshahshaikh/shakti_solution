@@ -19,7 +19,7 @@ export default function Testimonials() {
             role: 'Interior Designer',
             project: 'Roller Blinds for Office',
             rating: 5,
-            text: 'I\'ve worked with many vendors, but Shakti Solution stands out for their quality and attention to detail. The roller blinds they supplied and installed for my client\'s office are perfect.',
+            text: 'I&apos;ve worked with many vendors, but Shakti Solution stands out for their quality and attention to detail. The roller blinds they supplied and installed for my client&apos;s office are perfect.',
             image: '👤',
         },
         {
@@ -81,7 +81,7 @@ export default function Testimonials() {
                             {/* Quote */}
                             <blockquote className="text-center mb-8">
                                 <p className="text-xl md:text-2xl text-neutral-700 font-light leading-relaxed italic">
-                                    "{testimonials[activeIndex].text}"
+                                    &quot;{testimonials[activeIndex].text}&quot;
                                 </p>
                             </blockquote>
 
@@ -132,8 +132,8 @@ export default function Testimonials() {
                                 key={index}
                                 onClick={() => setActiveIndex(index)}
                                 className={`w-3 h-3 rounded-full transition-all ${index === activeIndex
-                                        ? 'bg-primary-600 w-8'
-                                        : 'bg-neutral-300 hover:bg-neutral-400'
+                                    ? 'bg-primary-600 w-8'
+                                    : 'bg-neutral-300 hover:bg-neutral-400'
                                     }`}
                                 aria-label={`Go to testimonial ${index + 1}`}
                             />

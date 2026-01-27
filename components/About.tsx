@@ -13,7 +13,7 @@ export default function About() {
               About <span className="text-primary-600">Shakti Solution</span>
             </h2>
             <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-light">
-              Mumbai's trusted partner for premium flooring and blinds since years
+              Mumbai&apos;s trusted partner for premium flooring and blinds since years
             </p>
           </div>
 
@@ -96,7 +96,7 @@ export default function About() {
                 <h3 className="text-2xl md:text-3xl font-bold text-neutral-900">Our Vision</h3>
               </div>
               <p className="text-lg text-neutral-700 leading-relaxed font-light">
-                To be Mumbai's trusted partner for interior solutions, known for our extensive
+                To be Mumbai&apos;s trusted partner for interior solutions, known for our extensive
                 product range, reliable service, and commitment to customer satisfaction. Every
                 project we complete reflects our dedication to quality and excellence.
               </p>

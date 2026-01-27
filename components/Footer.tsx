@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="md:col-span-2">
               <h3 className="text-3xl font-bold text-primary-400 mb-4">Shakti Solution</h3>
               <p className="text-neutral-300 mb-6 font-light leading-relaxed">
-                Mumbai's trusted partner for premium flooring and blinds. We transform spaces
+                Mumbai&apos;s trusted partner for premium flooring and blinds. We transform spaces
                 with quality products and expert installation.
               </p>
               <div className="flex space-x-4">

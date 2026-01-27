@@ -79,7 +79,7 @@ export default function Services() {
           <div className="mt-16 text-center">
             <div className="inline-block bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8">
               <p className="text-lg text-neutral-200 font-light mb-4">
-                Need a custom solution? We're here to help.
+                Need a custom solution? We&apos;re here to help.
               </p>
               <button
                 onClick={() => {
