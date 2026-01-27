@@ -1,7 +1,10 @@
 import Hero from '@/components/Hero';
 import About from '@/components/About';
-import ParallaxSection from '@/components/ParallaxSection';
+import WhyChooseUs from '@/components/WhyChooseUs';
+import Products from '@/components/Products';
+import Process from '@/components/Process';
 import Services from '@/components/Services';
+import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -11,8 +14,11 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        {/* <ParallaxSection /> */}
+        <WhyChooseUs />
+        <Products />
+        <Process />
         <Services />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

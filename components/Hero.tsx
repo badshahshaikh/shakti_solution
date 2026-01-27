@@ -1,10 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
 export default function Hero() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -18,88 +27,77 @@ export default function Hero() {
     <section id="home" className="relative min-h-screen flex flex-col">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image 
-            src="https://cdn-ilefgok.nitrocdn.com/LlvKFWtSmOYMmBPRlNZpkGPnZioQodmJ/assets/images/optimized/rev-3acfb80/www.ad-blinds.com/wp-content/themes/adorn_blindsand_shades/assets/images/home_banner.jpg"
-            alt="Saktis Solutions Background" 
-            fill
-            className="object-cover"
-            priority
-            unoptimized
-          />
-        </div>
-        {/* Dark Overlay for text readability */}
-        <div className="absolute inset-0 bg-black/40"></div>
-        {/* Gradient Overlay for better text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50"></div>
+        <Image
+          src="/hero-bg.png"
+          alt="Modern living room with premium flooring and blinds"
+          fill
+          priority
+          className="object-cover"
+          quality={90}
+        />
+        {/* Gradient Overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-neutral-900/80 via-neutral-900/60 to-transparent"></div>
       </div>
 
-      {/* Navigation Header - Integrated into Hero */}
-      <header className="relative z-50">
-        <nav className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            {/* Logo - Replace with your actual logo */}
+      {/* Navigation */}
+      <nav
+        className={`relative z-20 transition-all duration-300 ${isScrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-medium'
+            : 'bg-transparent'
+          }`}
+      >
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
             <div className="flex items-center">
-              {/* Placeholder for logo - Add your logo image here */}
-              {/* <Image
-                src="/logo.png"
-                alt="Shakti Solution Logo"
-                width={150}
-                height={50}
-                priority
-                className="h-auto w-auto max-h-12"
-              /> */}
-              <div className="text-2xl md:text-3xl font-bold text-white drop-shadow-lg">
+              <h1
+                className={`text-2xl md:text-3xl font-bold transition-colors ${isScrolled ? 'text-primary-600' : 'text-white'
+                  }`}
+              >
                 Shakti Solution
-              </div>
+              </h1>
             </div>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              <button
-                onClick={() => scrollToSection('home')}
-                className="text-white hover:text-blue-300 transition-colors font-medium text-lg drop-shadow-md"
-                aria-label="Navigate to Home section"
-              >
-                Home
-              </button>
-              <button
-                onClick={() => scrollToSection('about')}
-                className="text-white hover:text-blue-300 transition-colors font-medium text-lg drop-shadow-md"
-                aria-label="Navigate to About section"
-              >
-                About
-              </button>
-              <button
-                onClick={() => scrollToSection('services')}
-                className="text-white hover:text-blue-300 transition-colors font-medium text-lg drop-shadow-md"
-                aria-label="Navigate to Services section"
-              >
-                Services
-              </button>
+              {['home', 'about', 'products', 'services', 'contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className={`capitalize font-medium transition-all hover:scale-105 ${isScrolled
+                      ? 'text-neutral-700 hover:text-primary-600'
+                      : 'text-white hover:text-primary-300'
+                    }`}
+                >
+                  {item}
+                </button>
+              ))}
               <button
                 onClick={() => scrollToSection('contact')}
-                className="bg-white text-blue-600 px-6 py-2.5 rounded-lg hover:bg-blue-50 transition-all font-semibold shadow-lg transform hover:scale-105"
-                aria-label="Navigate to Contact section"
+                className={`px-6 py-2.5 rounded-lg font-semibold transition-all hover:scale-105 ${isScrolled
+                    ? 'bg-primary-600 text-white hover:bg-primary-700'
+                    : 'bg-white text-primary-600 hover:bg-primary-50'
+                  }`}
               >
-                Contact
+                Get Quote
               </button>
             </div>
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden text-white focus:outline-none"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMenuOpen}
+              className={`md:hidden p-2 rounded-lg transition-colors ${isScrolled
+                  ? 'text-neutral-700 hover:bg-neutral-100'
+                  : 'text-white hover:bg-white/10'
+                }`}
+              aria-label="Toggle menu"
             >
               <svg
-                className="w-7 h-7 drop-shadow-md"
+                className="w-6 h-6"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth="2.5"
+                strokeWidth="2"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
               >
@@ -112,96 +110,91 @@ export default function Hero() {
             </button>
           </div>
 
-          {/* Mobile Navigation */}
+          {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="md:hidden mt-6 pb-4 bg-black/60 backdrop-blur-md rounded-lg">
-              <div className="flex flex-col space-y-4 p-4">
-                <button
-                  onClick={() => scrollToSection('home')}
-                  className="text-white hover:text-blue-300 transition-colors font-medium text-lg text-left"
-                  aria-label="Navigate to Home section"
-                >
-                  Home
-                </button>
-                <button
-                  onClick={() => scrollToSection('about')}
-                  className="text-white hover:text-blue-300 transition-colors font-medium text-lg text-left"
-                  aria-label="Navigate to About section"
-                >
-                  About
-                </button>
-                <button
-                  onClick={() => scrollToSection('services')}
-                  className="text-white hover:text-blue-300 transition-colors font-medium text-lg text-left"
-                  aria-label="Navigate to Services section"
-                >
-                  Services
-                </button>
+            <div className="md:hidden py-4 bg-white rounded-b-xl shadow-large">
+              <div className="flex flex-col space-y-3">
+                {['home', 'about', 'products', 'services', 'contact'].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => scrollToSection(item)}
+                    className="capitalize px-4 py-2 text-left text-neutral-700 hover:bg-primary-50 hover:text-primary-600 transition-colors"
+                  >
+                    {item}
+                  </button>
+                ))}
                 <button
                   onClick={() => scrollToSection('contact')}
-                  className="bg-white text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition-all font-semibold text-center shadow-lg"
-                  aria-label="Navigate to Contact section"
+                  className="mx-4 px-6 py-2.5 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
                 >
-                  Contact
+                  Get Quote
                 </button>
               </div>
             </div>
           )}
-        </nav>
-      </header>
+        </div>
+      </nav>
 
-      {/* Hero Content - Centered */}
-      <div className="relative z-10 flex-1 flex items-center justify-center">
-        <div className="container mx-auto px-4 py-12 md:py-0">
-          <div className="max-w-4xl mx-auto text-center">
-            {/* Headline */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 drop-shadow-2xl leading-tight">
-              Welcome to{' '}
-              <span className="text-blue-300">Shakti Solution</span>
-            </h1>
-            
+      {/* Hero Content */}
+      <div className="relative z-10 flex-1 flex items-center">
+        <div className="container mx-auto px-4 md:px-6 py-20 md:py-32">
+          <div className="max-w-3xl">
+            {/* Animated Headline */}
+            <div className="mb-6 overflow-hidden">
+              <h2 className="text-5xl md:text-7xl font-bold text-white leading-tight animate-fade-in">
+                Premium Flooring
+                <br />
+                <span className="text-primary-300">& Blinds</span>
+              </h2>
+            </div>
+
             {/* Subheadline */}
-            <h2 className="text-xl md:text-2xl lg:text-3xl text-blue-100 mb-6 font-semibold drop-shadow-lg">
-              Premium Blinds, Wallpapers & Carpets in Mumbai
-            </h2>
-            
-            {/* Description */}
-            <p className="text-base md:text-lg lg:text-xl text-white/90 mb-10 leading-relaxed max-w-3xl mx-auto drop-shadow-md">
-              Transform your spaces with our exquisite collection of window blinds, designer wallpapers, 
-              and luxury carpets. Based in Kandivali West, Mumbai, we bring elegance and style to 
-              homes and offices across Maharashtra.
+            <p className="text-xl md:text-2xl text-white/90 mb-8 font-light leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              Transform your space with expert installation and quality products.
+              Serving Mumbai with excellence since years.
             </p>
-            
-            {/* Call-to-Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+
+            {/* Feature Pills */}
+            <div className="flex flex-wrap gap-3 mb-10 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium border border-white/20">
+                ✓ 1000+ Happy Customers
+              </div>
+              <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium border border-white/20">
+                ✓ Expert Installation
+              </div>
+              <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium border border-white/20">
+                ✓ Premium Quality
+              </div>
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: '0.6s' }}>
               <button
-                onClick={() => scrollToSection('about')}
-                className="bg-white text-blue-600 px-10 py-4 rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105 font-bold text-lg shadow-2xl w-full sm:w-auto"
-                aria-label="Learn more about Shakti Solution"
+                onClick={() => scrollToSection('products')}
+                className="px-8 py-4 bg-primary-600 text-white rounded-lg font-semibold text-lg hover:bg-primary-700 transition-all hover:scale-105 shadow-large"
               >
                 View Products
               </button>
               <button
                 onClick={() => scrollToSection('contact')}
-                className="bg-blue-600 text-white px-10 py-4 rounded-lg border-2 border-white hover:bg-blue-700 transition-all transform hover:scale-105 font-bold text-lg shadow-2xl w-full sm:w-auto"
-                aria-label="Contact Shakti Solution"
+                className="px-8 py-4 bg-white/10 backdrop-blur-sm text-white rounded-lg font-semibold text-lg hover:bg-white/20 transition-all hover:scale-105 border-2 border-white/30"
               >
-                Get Quote
+                Get Free Quote
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Scroll Down Indicator */}
-      <div className="relative z-10 pb-8 flex justify-center">
+      {/* Scroll Indicator */}
+      <div className="relative z-10 pb-8 flex justify-center animate-bounce">
         <button
           onClick={() => scrollToSection('about')}
-          className="animate-bounce text-white/80 hover:text-white transition-colors"
-          aria-label="Scroll down to next section"
+          className="text-white/70 hover:text-white transition-colors"
+          aria-label="Scroll down"
         >
           <svg
-            className="w-8 h-8 drop-shadow-lg"
+            className="w-6 h-6"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -209,7 +202,7 @@ export default function Hero() {
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </button>
       </div>

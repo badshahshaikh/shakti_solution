@@ -23,13 +23,13 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitStatus('success');
       setFormData({ name: '', email: '', phone: '', message: '' });
-      
+
       // Reset status after 3 seconds
       setTimeout(() => setSubmitStatus('idle'), 3000);
     }, 1000);
@@ -39,30 +39,30 @@ export default function Contact() {
     <section id="contact" className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">
-            Get In <span className="text-blue-600">Touch</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-neutral-900 mb-4">
+            Get In <span className="text-primary-600">Touch</span>
           </h2>
-          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-            Ready to transform your space? Contact us for a free consultation and quote. 
+          <p className="text-center text-neutral-600 mb-12 max-w-2xl mx-auto font-light">
+            Ready to transform your space? Contact us for a free consultation and quote.
             Visit our showroom in Kandivali West, Mumbai or reach out to us online.
           </p>
 
           <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Information */}
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
-              
+              <h3 className="text-2xl font-bold text-neutral-900 mb-6">Contact Information</h3>
+
               <div className="space-y-6">
                 <div className="flex items-start">
-                  <div className="bg-blue-100 p-3 rounded-full mr-4 flex-shrink-0">
-                    <svg className="w-6 h-6 text-blue-600" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <div className="bg-primary-100 p-3 rounded-full mr-4 flex-shrink-0">
+                    <svg className="w-6 h-6 text-primary-600" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                       <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Address</h4>
-                    <p className="text-gray-600">Shakti Solution<br />Kandivali West, Mumbai<br />Maharashtra<br />GST: 27AUVPV9395A1ZO</p>
+                    <h4 className="font-semibold text-neutral-900 mb-1">Address</h4>
+                    <p className="text-neutral-600 font-light">Shakti Solution<br />Kandivali West, Mumbai<br />Maharashtra<br />GST: 27AUVPV9395A1ZO</p>
                   </div>
                 </div>
 
@@ -116,11 +116,11 @@ export default function Contact() {
 
             {/* Contact Form */}
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Us a Message</h3>
-              
+              <h3 className="text-2xl font-bold text-neutral-900 mb-6">Send Us a Message</h3>
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-neutral-700 mb-2">
                     Full Name *
                   </label>
                   <input
@@ -130,7 +130,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-transparent outline-none transition-all"
                     placeholder="John Doe"
                     aria-required="true"
                   />
@@ -188,7 +188,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-all font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-all font-semibold shadow-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   aria-label="Submit contact form"
                 >
                   {isSubmitting ? 'Sending...' : 'Send Message'}
