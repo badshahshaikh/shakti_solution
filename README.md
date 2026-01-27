@@ -1,140 +1,135 @@
-# Saktis Solutions - One-Page Website
+# Shakti Solution Website - Comprehensive Redesign
 
-A professional one-page website for Saktis Solutions built with Next.js, React, and Tailwind CSS.
+## 🎨 Major Redesign Complete
 
-## Features
+This repository contains a completely redesigned, modern, and professional website for Shakti Solution - a premium flooring and blinds company in Mumbai.
 
-✨ **Modern Design**
-- Clean and professional blue and white color scheme
-- Responsive design that works on all screen sizes
-- Smooth scrolling navigation
+## ✨ What's New
 
-🎨 **Key Sections**
-- **Hero Section**: Full-screen viewport with integrated navigation, background image support, logo, and prominent CTAs
-- **About Section**: Mission, vision, and company information
-- **Services Section**: Showcase of 6 key services
-- **Contact Section**: Contact form, information, and map integration area
-- **Footer**: Social links, quick navigation, and newsletter signup
+### New Sections
+- **Why Choose Us** - Feature cards with trust signals and statistics
+- **Process/How It Works** - 4-step visual journey from consultation to support
+- **Testimonials** - Interactive carousel with customer reviews
 
-♿ **Accessibility**
-- Proper ARIA labels and semantic HTML
-- Keyboard navigation support
-- Screen reader compatible
-- Alt text for all images
+### Redesigned Sections
+- **Hero** - Immersive full-screen background with sticky navigation
+- **About** - Professional showroom imagery and enhanced layout
+- **Services** - Modern dark theme with glass-morphism effects
+- **Footer** - Complete redesign with updated information
 
-📱 **Responsive Design**
-- Mobile-first approach
-- Optimized for tablets and desktops
-- Hamburger menu for mobile devices
+### Professional Imagery
+- 6 high-quality generated images integrated throughout
+- Hero background, showroom, product categories, installation process
 
-## Getting Started
+### Enhanced Design System
+- Modern typography (Inter + Outfit fonts)
+- Warm color palette (browns, taupes, sage green)
+- Smooth animations and hover effects
+- Responsive design for all devices
 
-### Prerequisites
-- Node.js 18.18 or later
-- npm or yarn package manager
+## 🚀 Quick Start
 
-### Installation
-
-1. Clone the repository
-```bash
-git clone https://github.com/badshahshaikh/shakti_solution.git
-cd shakti_solution
-```
-
-2. Install dependencies
+### Development
 ```bash
 npm install
-```
-
-3. Run the development server
-```bash
 npm run dev
 ```
+Open [http://localhost:3000](http://localhost:3000)
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-### Build for Production
-
+### Production Build
 ```bash
 npm run build
 npm start
 ```
 
-## Customization
-
-### Adding Your Background Image
-1. Place your hero background image in the `public` folder (e.g., `public/hero-background.jpg`)
-2. Update the Hero component (`components/Hero.tsx`) - see `HERO_BACKGROUND_GUIDE.md` for detailed instructions
-
-### Adding Your Logo
-1. Place your logo image in the `public` folder (e.g., `public/logo.png`)
-2. Update the Hero component (`components/Hero.tsx`) to use your logo - see `HERO_BACKGROUND_GUIDE.md`
-
-### Updating Content
-- **Company Information**: Edit `components/About.tsx`
-- **Services**: Modify the services array in `components/Services.tsx`
-- **Contact Details**: Update `components/Contact.tsx`
-- **Colors**: Adjust Tailwind classes throughout the components
-
-### Color Scheme
-The website uses a blue and white color palette:
-- Primary Blue: `#2563eb` (blue-600)
-- Light Blue: `#eff6ff` (blue-50)
-- White: `#ffffff`
-- Dark Text: `#111827` (gray-900)
-
-## Technology Stack
+## 📦 Tech Stack
 
 - **Framework**: Next.js 16
 - **UI Library**: React 19
-- **Styling**: Tailwind CSS
-- **Language**: TypeScript
-- **Linting**: ESLint
+- **Styling**: Tailwind CSS 4
+- **Language**: TypeScript 5
 
-## Project Structure
+## 🌐 Deployment
+
+### Deploy to Vercel (Recommended)
+
+1. **Via Dashboard**:
+   - Go to [vercel.com](https://vercel.com)
+   - Import `badshahshaikh/shakti_solution`
+   - Click Deploy
+
+2. **Via CLI**:
+   ```bash
+   npm install -g vercel
+   vercel login
+   vercel --prod
+   ```
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions.
+
+## 📂 Project Structure
 
 ```
 shakti_solution/
 ├── app/
-│   ├── layout.tsx          # Root layout
-│   ├── page.tsx            # Main page
-│   └── globals.css         # Global styles
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
 ├── components/
-│   ├── Hero.tsx            # Full-screen hero with navigation
-│   ├── About.tsx           # About section
-│   ├── Services.tsx        # Services section
-│   ├── Contact.tsx         # Contact section
-│   └── Footer.tsx          # Footer
-├── public/                 # Static assets (add logo & background here)
+│   ├── Hero.tsx           # Full-screen hero with navigation
+│   ├── About.tsx          # Company information
+│   ├── WhyChooseUs.tsx    # Feature highlights (NEW)
+│   ├── Products.tsx       # Product categories
+│   ├── Process.tsx        # How it works (NEW)
+│   ├── Services.tsx       # Core services
+│   ├── Testimonials.tsx   # Customer reviews (NEW)
+│   ├── Contact.tsx        # Contact form
+│   └── Footer.tsx         # Footer with links
+├── public/
+│   ├── hero-bg.png
+│   ├── showroom.png
+│   ├── wooden-flooring.png
+│   ├── roller-blinds.png
+│   ├── pvc-flooring.png
+│   └── installation.png
 └── package.json
 ```
 
-## SEO Optimization
+## 🎯 Features
 
-The website includes:
-- Semantic HTML structure
-- Meta tags for title and description
-- Server-side rendering with Next.js
-- Optimized images with Next.js Image component
+- ✅ Immersive hero with background image
+- ✅ Sticky navigation with scroll effects
+- ✅ Animated content reveals
+- ✅ Interactive testimonials carousel
+- ✅ Product category toggle (Flooring/Blinds)
+- ✅ Professional imagery throughout
+- ✅ Mobile-responsive design
+- ✅ SEO optimized
+- ✅ Accessibility compliant
 
-## Browser Support
+## 📊 Business Information
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+- **Company**: Shakti Solution
+- **Location**: Kandivali West, Mumbai, Maharashtra
+- **GST**: 27AUVPV9395A1ZO
+- **Services**: Premium Flooring & Blinds Installation
 
-## License
+## 🔄 Updates
 
-This project is licensed under the MIT License.
+Latest commit: `96042ae - feat: comprehensive website redesign`
+- 21 files changed
+- 1,217 insertions
+- 4 new components
+- 6 professional images
 
-## Contact
+## 📝 License
 
-For questions or support, please contact:
-- Email: info@saktissolutions.com
-- Phone: +1 (555) 123-4567
+MIT License
+
+## 🤝 Contributing
+
+This is a business website. For updates, please contact the repository owner.
 
 ---
 
-Built with ❤️ by Saktis Solutions
-
+Built with ❤️ for Shakti Solution
