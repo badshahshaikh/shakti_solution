@@ -58,7 +58,7 @@ export default function Testimonials() {
                             What Our <span className="text-primary-600">Customers Say</span>
                         </h2>
                         <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-light">
-                            Don't just take our word for it. Here's what our satisfied customers have to say about their experience.
+                            Don&apos;t just take our word for it. Here&apos;s what our satisfied customers have to say about their experience.
                         </p>
                     </div>
 
